@@ -28,6 +28,8 @@ jobs:
           VERI_YOLU: veri
           WA_TELEFON: ${{ secrets.WA_TELEFON }}
           WA_APIKEY: ${{ secrets.WA_APIKEY }}
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: |
           if [ "${{ inputs.test }}" = "true" ]; then
             python3 izleyici.py --test

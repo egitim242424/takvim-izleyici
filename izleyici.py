@@ -65,7 +65,24 @@ def whatsapp(metin):
         log(f"WhatsApp gönderilemedi: {e}")
 
 
+def telegram(metin):
+    """Telegram botu ile mesaj. TG_TOKEN ve TG_CHAT_ID tanımlıysa çalışır."""
+    token, sohbet = os.environ.get("TG_TOKEN"), os.environ.get("TG_CHAT_ID")
+    if not (token and sohbet):
+        return
+    veri = urllib.parse.urlencode({"chat_id": sohbet, "text": metin,
+                                   "disable_web_page_preview": "true"}).encode()
+    try:
+        with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage",
+                                    data=veri, timeout=30) as r:
+            if not json.loads(r.read()).get("ok"):
+                log("Telegram gönderilemedi.")
+    except Exception as e:
+        log(f"Telegram gönderilemedi: {type(e).__name__}")
+
+
 def bildir(baslik, mesaj):
+    telegram(f"{baslik}\n{mesaj}\n{URL}")
     whatsapp(f"*{baslik}*\n{mesaj}\n{URL}")
     if sys.platform != "darwin":
         return
