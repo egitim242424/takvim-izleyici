@@ -1,14 +1,19 @@
 name: Takvim kontrol
 
+# GitHub zamanlanmış işleri en sık 5 dakikada bir başlatır. Bu yüzden her iş ~55 dakika
+# boyunca dakikada bir kontrol yapar; aynı anda tek iş çalışır, sıradaki iş hemen devralır.
 on:
   schedule:
-    - cron: "*/5 * * * *"   # GitHub'ın izin verdiği en sık aralık; gecikmeli çalışabilir
-  workflow_dispatch:         # elle çalıştırmak için
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
     inputs:
       test:
-        description: "Deneme WhatsApp mesajı gönder"
+        description: "Deneme mesajı gönder"
         type: boolean
         default: false
+      dakika:
+        description: "Kaç dakika boyunca kontrol edilsin"
+        default: "55"
 
 permissions:
   contents: write
@@ -20,28 +25,37 @@ concurrency:
 jobs:
   kontrol:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 65
+    env:
+      VERI_YOLU: veri
+      WA_TELEFON: ${{ secrets.WA_TELEFON }}
+      WA_APIKEY: ${{ secrets.WA_APIKEY }}
+      TG_TOKEN: ${{ secrets.TG_TOKEN }}
+      TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4
-      - name: Takvimi kontrol et
-        env:
-          VERI_YOLU: veri
-          WA_TELEFON: ${{ secrets.WA_TELEFON }}
-          WA_APIKEY: ${{ secrets.WA_APIKEY }}
-          TG_TOKEN: ${{ secrets.TG_TOKEN }}
-          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+      - name: Deneme mesajı
+        if: ${{ inputs.test }}
+        run: python3 izleyici.py --test
+      - name: Dakikada bir kontrol et
+        if: ${{ !inputs.test }}
         run: |
-          if [ "${{ inputs.test }}" = "true" ]; then
-            python3 izleyici.py --test
-          else
-            python3 izleyici.py
-          fi
-      - name: Durumu kaydet
-        # Günlük tarih damgası depoyu "aktif" tutar; GitHub 60 gün hareketsiz depolarda zamanlanmış işleri durdurur.
-        run: |
-          date -u +%F > veri/son-gun.txt
-          rm -f veri/log.txt
           git config user.name "takvim-izleyici"
           git config user.email "actions@users.noreply.github.com"
-          git add veri
-          git diff --cached --quiet || (git commit -m "durum güncellendi" && git push)
+          kaydet() {
+            git add veri/durum.json veri/son-gun.txt
+            if ! git diff --cached --quiet; then
+              git commit -q -m "durum güncellendi"
+              git pull -q --rebase && git push -q || echo "Kaydetme başarısız"
+            fi
+          }
+          bitis=$(( SECONDS + ${{ inputs.dakika || '55' }} * 60 ))
+          while [ "$SECONDS" -lt "$bitis" ]; do
+            basla=$SECONDS
+            python3 izleyici.py || true
+            # Günlük tarih damgası depoyu "aktif" tutar (GitHub 60 gün hareketsiz depoda zamanlamayı durdurur).
+            date -u +%F > veri/son-gun.txt
+            kaydet
+            bekle=$(( 60 - (SECONDS - basla) ))
+            [ "$bekle" -gt 0 ] && sleep "$bekle"
+          done
