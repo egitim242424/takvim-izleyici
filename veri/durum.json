@@ -1,0 +1,112 @@
+{
+ "17/12/2026|CENT@UNI|Sapienza Universita' di Roma - Facolta' di Ingegneria (I3S) - Dipartimento di Scienze statistiche|ROMA": {
+  "format": "CENT@UNI",
+  "universite": "Sapienza Universita' di Roma - Facolta' di Ingegneria (I3S) - Dipartimento di Scienze statistiche",
+  "bolge": "LAZIO",
+  "sehir": "ROMA",
+  "son_kayit": "11/12/2026",
+  "kontenjan": "0",
+  "durum": "BOOKINGS CLOSED",
+  "tarih": "17/12/2026"
+ },
+ "17/12/2026|CENT@UNI|Universita' degli studi di Messina|MESSINA": {
+  "format": "CENT@UNI",
+  "universite": "Universita' degli studi di Messina",
+  "bolge": "SICILIA",
+  "sehir": "MESSINA",
+  "son_kayit": "11/12/2026",
+  "kontenjan": "0",
+  "durum": "BOOKINGS CLOSED",
+  "tarih": "17/12/2026"
+ },
+ "17/12/2026|CENT@HOME|Sapienza Università di Roma|ROMA": {
+  "format": "CENT@HOME",
+  "universite": "Sapienza Università di Roma",
+  "bolge": "LAZIO",
+  "sehir": "ROMA",
+  "son_kayit": "11/12/2026",
+  "kontenjan": "0",
+  "durum": "BOOKINGS CLOSED",
+  "tarih": "17/12/2026"
+ },
+ "17/12/2026|CENT@HOME|Politecnico di Milano|MILANO": {
+  "format": "CENT@HOME",
+  "universite": "Politecnico di Milano",
+  "bolge": "LOMBARDIA",
+  "sehir": "MILANO",
+  "son_kayit": "11/12/2026",
+  "kontenjan": "0",
+  "durum": "BOOKINGS CLOSED",
+  "tarih": "17/12/2026"
+ },
+ "17/12/2026|CENT@HOME|Università degli studi di Padova|PADOVA": {
+  "format": "CENT@HOME",
+  "universite": "Università degli studi di Padova",
+  "bolge": "VENETO",
+  "sehir": "PADOVA",
+  "son_kayit": "11/12/2026",
+  "kontenjan": "0",
+  "durum": "BOOKINGS CLOSED",
+  "tarih": "17/12/2026"
+ },
+ "17/12/2026|CENT@HOME|Università Ca' Foscari Venezia|VENEZIA": {
+  "format": "CENT@HOME",
+  "universite": "Università Ca' Foscari Venezia",
+  "bolge": "VENETO",
+  "sehir": "VENEZIA",
+  "son_kayit": "11/12/2026",
+  "kontenjan": "0",
+  "durum": "BOOKINGS CLOSED",
+  "tarih": "17/12/2026"
+ },
+ "12/01/2027|CENT@HOME|Sapienza Università di Roma|ROMA": {
+  "format": "CENT@HOME",
+  "universite": "Sapienza Università di Roma",
+  "bolge": "LAZIO",
+  "sehir": "ROMA",
+  "son_kayit": "06/01/2027",
+  "kontenjan": "---",
+  "durum": "NOT LONGER AVAILABLE",
+  "tarih": "12/01/2027"
+ },
+ "12/01/2027|CENT@HOME|Politecnico di Milano|MILANO": {
+  "format": "CENT@HOME",
+  "universite": "Politecnico di Milano",
+  "bolge": "LOMBARDIA",
+  "sehir": "MILANO",
+  "son_kayit": "06/01/2027",
+  "kontenjan": "---",
+  "durum": "NOT LONGER AVAILABLE",
+  "tarih": "12/01/2027"
+ },
+ "12/01/2027|CENT@UNI|Universita' Degli Studi di Trieste|TRIESTE": {
+  "format": "CENT@UNI",
+  "universite": "Universita' Degli Studi di Trieste",
+  "bolge": "FRIULI-VENEZIA GIULIA",
+  "sehir": "TRIESTE",
+  "son_kayit": "06/01/2027",
+  "kontenjan": "---",
+  "durum": "NOT LONGER AVAILABLE",
+  "tarih": "12/01/2027"
+ },
+ "12/01/2027|CENT@UNI|Politecnico di Torino|TORINO": {
+  "format": "CENT@UNI",
+  "universite": "Politecnico di Torino",
+  "bolge": "PIEMONTE",
+  "sehir": "TORINO",
+  "son_kayit": "06/01/2027",
+  "kontenjan": "---",
+  "durum": "NOT LONGER AVAILABLE",
+  "tarih": "12/01/2027"
+ },
+ "12/01/2027|CENT@UNI|Politecnico di Torino|TASHKENT": {
+  "format": "CENT@UNI",
+  "universite": "Politecnico di Torino",
+  "bolge": "UZBEKISTAN",
+  "sehir": "TASHKENT",
+  "son_kayit": "06/01/2027",
+  "kontenjan": "---",
+  "durum": "NOT LONGER AVAILABLE",
+  "tarih": "12/01/2027"
+ }
+}

@@ -1,0 +1,45 @@
+name: Takvim kontrol
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # GitHub'ın izin verdiği en sık aralık; gecikmeli çalışabilir
+  workflow_dispatch:         # elle çalıştırmak için
+    inputs:
+      test:
+        description: "Deneme WhatsApp mesajı gönder"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: takvim-kontrol
+  cancel-in-progress: false
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Takvimi kontrol et
+        env:
+          VERI_YOLU: veri
+          WA_TELEFON: ${{ secrets.WA_TELEFON }}
+          WA_APIKEY: ${{ secrets.WA_APIKEY }}
+        run: |
+          if [ "${{ inputs.test }}" = "true" ]; then
+            python3 izleyici.py --test
+          else
+            python3 izleyici.py
+          fi
+      - name: Durumu kaydet
+        # Günlük tarih damgası depoyu "aktif" tutar; GitHub 60 gün hareketsiz depolarda zamanlanmış işleri durdurur.
+        run: |
+          date -u +%F > veri/son-gun.txt
+          rm -f veri/log.txt
+          git config user.name "takvim-izleyici"
+          git config user.email "actions@users.noreply.github.com"
+          git add veri
+          git diff --cached --quiet || (git commit -m "durum güncellendi" && git push)
