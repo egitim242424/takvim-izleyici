@@ -65,8 +65,8 @@
   "bolge": "LAZIO",
   "sehir": "ROMA",
   "son_kayit": "06/01/2027",
-  "kontenjan": "96",
-  "durum": "AVAILABLE SEATS",
+  "kontenjan": "---",
+  "durum": "NOT LONGER AVAILABLE",
   "tarih": "12/01/2027"
  },
  "12/01/2027|CENT@HOME|Politecnico di Milano|MILANO": {
@@ -95,8 +95,8 @@
   "bolge": "PIEMONTE",
   "sehir": "TORINO",
   "son_kayit": "06/01/2027",
-  "kontenjan": "---",
-  "durum": "NOT LONGER AVAILABLE",
+  "kontenjan": "1",
+  "durum": "AVAILABLE SEATS",
   "tarih": "12/01/2027"
  },
  "12/01/2027|CENT@UNI|Politecnico di Torino|TASHKENT": {
@@ -105,8 +105,8 @@
   "bolge": "UZBEKISTAN",
   "sehir": "TASHKENT",
   "son_kayit": "06/01/2027",
-  "kontenjan": "---",
-  "durum": "NOT LONGER AVAILABLE",
+  "kontenjan": "1",
+  "durum": "AVAILABLE SEATS",
   "tarih": "12/01/2027"
  }
 }
