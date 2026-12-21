@@ -39,6 +39,16 @@
   "durum": "NOT LONGER AVAILABLE",
   "tarih": "12/01/2027"
  },
+ "12/01/2027|CENT@UNI|Università Degli Studi Di Napoli Federico II|NAPOLI": {
+  "format": "CENT@UNI",
+  "universite": "Università Degli Studi Di Napoli Federico II",
+  "bolge": "CAMPANIA",
+  "sehir": "NAPOLI",
+  "son_kayit": "06/01/2027",
+  "kontenjan": "30",
+  "durum": "AVAILABLE SEATS",
+  "tarih": "12/01/2027"
+ },
  "12/01/2027|CENT@UNI|Universita' Degli Studi di Trieste|TRIESTE": {
   "format": "CENT@UNI",
   "universite": "Universita' Degli Studi di Trieste",
