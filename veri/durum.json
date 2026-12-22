@@ -19,6 +19,16 @@
   "durum": "NOT BOOKABLE",
   "tarih": "12/01/2027"
  },
+ "12/01/2027|CENT@HOME|Università degli studi di Padova|PADOVA": {
+  "format": "CENT@HOME",
+  "universite": "Università degli studi di Padova",
+  "bolge": "VENETO",
+  "sehir": "PADOVA",
+  "son_kayit": "06/01/2027",
+  "kontenjan": "48",
+  "durum": "AVAILABLE SEATS",
+  "tarih": "12/01/2027"
+ },
  "12/01/2027|CENT@HOME|Università degli studi di Brescia|BRESCIA": {
   "format": "CENT@HOME",
   "universite": "Università degli studi di Brescia",
@@ -45,8 +55,8 @@
   "bolge": "CAMPANIA",
   "sehir": "NAPOLI",
   "son_kayit": "06/01/2027",
-  "kontenjan": "---",
-  "durum": "NOT LONGER AVAILABLE",
+  "kontenjan": "1",
+  "durum": "AVAILABLE SEATS",
   "tarih": "12/01/2027"
  },
  "12/01/2027|CENT@UNI|Universita' Degli Studi di Trieste|TRIESTE": {
@@ -55,8 +65,8 @@
   "bolge": "FRIULI-VENEZIA GIULIA",
   "sehir": "TRIESTE",
   "son_kayit": "06/01/2027",
-  "kontenjan": "---",
-  "durum": "NOT LONGER AVAILABLE",
+  "kontenjan": "1",
+  "durum": "AVAILABLE SEATS",
   "tarih": "12/01/2027"
  },
  "12/01/2027|CENT@UNI|Politecnico di Torino|TORINO": {
