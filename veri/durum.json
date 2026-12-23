@@ -1,4 +1,14 @@
 {
+ "12/01/2027|CENT@HOME|Università degli studi della Campania|CASERTA": {
+  "format": "CENT@HOME",
+  "universite": "Università degli studi della Campania",
+  "bolge": "CAMPANIA",
+  "sehir": "CASERTA",
+  "son_kayit": "06/01/2027",
+  "kontenjan": "---",
+  "durum": "NOT LONGER AVAILABLE",
+  "tarih": "12/01/2027"
+ },
  "12/01/2027|CENT@HOME|Sapienza Università di Roma|ROMA": {
   "format": "CENT@HOME",
   "universite": "Sapienza Università di Roma",
